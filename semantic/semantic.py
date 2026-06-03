@@ -16,9 +16,9 @@ class SemanticAnalyzer:
         self.symbol_table = SymbolTable()
 
         self.builtin_functions = {
-            "load",
-            "show",
-            "grayscale"
+            "load": 1,
+            "show": 1,
+            "grayscale": 1
         }
 
     def analyze(self, ast):
@@ -36,6 +36,15 @@ class SemanticAnalyzer:
             if ast.name not in self.builtin_functions:
                 raise SemanticError(
                     f"Function '{ast.name}' is not defined."
+                )
+            
+            expected_args = self.builtin_functions[ast.name]
+            received_args = len(ast.arguments)
+            if received_args != expected_args:
+                raise SemanticError(
+                    f"Function '{ast.name}' expects "
+                    f"{expected_args} argument(s), "
+                    f"but got {received_args}."
                 )
 
             for argument in ast.arguments:
