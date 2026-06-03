@@ -1,1 +1,1 @@
-1score = compare(img1, img2)
+img = load("cat.jpg")
