@@ -1,2 +1,2 @@
 img = load("cat.jpg")
-show(img)
+magic_filter(img)

@@ -15,6 +15,12 @@ class SemanticAnalyzer:
     def __init__(self):
         self.symbol_table = SymbolTable()
 
+        self.builtin_functions = {
+            "load",
+            "show",
+            "grayscale"
+        }
+
     def analyze(self, ast):
         if isinstance(ast, ProgramNode):
             for statement in ast.statements:
@@ -26,6 +32,12 @@ class SemanticAnalyzer:
             self.analyze(ast.value)
 
         elif isinstance(ast, FunctionCallNode):
+
+            if ast.name not in self.builtin_functions:
+                raise SemanticError(
+                    f"Function '{ast.name}' is not defined."
+                )
+
             for argument in ast.arguments:
                 self.analyze(argument)
 
