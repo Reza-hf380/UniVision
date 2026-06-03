@@ -1,1 +1,2 @@
 img = load("cat.jpg")
+show(img)

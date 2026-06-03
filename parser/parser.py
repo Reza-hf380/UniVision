@@ -1,6 +1,7 @@
 from lark import Lark
 from lark.exceptions import LarkError
 from parser.ast_builder import ASTBuilder
+from semantic.semantic import SemanticAnalyzer
 
 class UniVisionParser:
     def __init__(self, grammer_path="grammer/grammer.lark"):
@@ -44,5 +45,10 @@ if __name__ == "__main__":
     ast = parser.build_ast(source_code)
 
     print(ast)
+
+    analyzer = SemanticAnalyzer()
+    symbol_table = analyzer.analyze(ast)
+
+    print(symbol_table)
     
     
