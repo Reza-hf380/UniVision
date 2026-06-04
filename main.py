@@ -1,6 +1,7 @@
 from parser.parser import UniVisionParser
 from semantic.semantic import (SemanticAnalyzer)
 from runtime.runtime import(Interpreter)
+import sys
 
 def run_source(source_code):
     parser = UniVisionParser()
@@ -21,4 +22,5 @@ def run_file(file_path):
 
 
 if __name__ == "__main__":
-    run_file("examples/example1.uv")
+    file_path = sys.argv[1]
+    run_file(file_path)
