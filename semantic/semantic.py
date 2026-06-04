@@ -18,7 +18,9 @@ class SemanticAnalyzer:
         self.builtin_functions = {
             "load": 1,
             "show": 1,
+            "save": 2,
             "grayscale": 1
+            
         }
 
     def analyze(self, ast):

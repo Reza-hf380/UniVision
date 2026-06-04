@@ -1,6 +1,7 @@
 from runtime.image_operations import (
     load_image,
     show_image,
+    save_image,
     grayscale_image)
 
 from univision_ast.nodes import (
@@ -78,6 +79,9 @@ class Interpreter:
             
             elif node.name == "grayscale":
                 return self.execute_grayscale(evaluated_arguments)
+            
+            elif node.name == "save":
+                return self.execute_save(evaluated_arguments)
         
 
 
@@ -85,6 +89,11 @@ class Interpreter:
         path = arguments[0]
         image = load_image(path)
         return image
+    
+    def execute_save(self, arguments):
+        image = arguments[0]
+        path = arguments[1]
+        save_image(image, path)
 
     def execute_show(self, arguments):
         
@@ -121,10 +130,13 @@ if __name__ == "__main__":
             )
         ),
         FunctionCallNode(
-            "show",
+            "save",
             [
                 VariableNode(
                     "gray"
+                ),
+                StringNode(
+                    "gray.jpg"
                 )
             ]
         )
