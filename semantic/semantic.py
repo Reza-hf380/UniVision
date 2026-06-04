@@ -62,7 +62,7 @@ class SemanticAnalyzer:
                 self.analyze(argument)
 
         elif isinstance(ast, VariableNode):
-            print("CHECKING VARIABLE:", ast.name)
+            
             if not self.symbol_table.exists(ast.name):
                 raise SemanticError(
                     f"Variable '{ast.name}' is not defined."
