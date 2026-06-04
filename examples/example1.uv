@@ -1,1 +1,2 @@
-show()
+img = load("examples/najaf.jpg")
+show(img)
