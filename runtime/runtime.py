@@ -10,7 +10,8 @@ from runtime.image_operations import (
     brightness_image,
     contrast_image,
     sharpen_image,
-    edge_detect_image)
+    edge_detect_image,
+    threshold_image)
 
 from univision_ast.nodes import (
     ProgramNode,
@@ -63,7 +64,8 @@ class Interpreter:
             "brightness": self.execute_brightness,
             "contrast": self.execute_contrast,
             "sharpen": self.execute_sharpen,
-            "edge_detect": self.execute_edge_detect
+            "edge_detect": self.execute_edge_detect,
+            "threshold": self.execute_threshold
         }
 
 
@@ -161,6 +163,11 @@ class Interpreter:
     def execute_edge_detect(self, arguments):
         image = arguments[0]
         return edge_detect_image(image)
+    
+    def execute_threshold(self, arguments):
+        image = arguments[0]
+        value = arguments[1]
+        return threshold_image(image, value)
         
 
 if __name__ == "__main__":
@@ -177,11 +184,12 @@ if __name__ == "__main__":
             )
         ),
         AssignmentNode(
-            VariableNode("e"),
+            VariableNode("th"),
             FunctionCallNode(
-                "edge_detect",
+                "threshold",
                 [
-                    VariableNode("img")
+                    VariableNode("img"),
+                    NumberNode(128)
                     
 
                     
@@ -192,10 +200,10 @@ if __name__ == "__main__":
             "save",
             [
                 VariableNode(
-                    "e"
+                    "th"
                 ),
                 StringNode(
-                    "edges.jpg"
+                    "threshold.jpg"
                 )
             ]
         )

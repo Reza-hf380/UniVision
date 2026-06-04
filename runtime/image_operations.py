@@ -1,4 +1,4 @@
-from PIL import Image, ImageFilter, ImageEnhance
+from PIL import Image, ImageFilter, ImageEnhance, ImageOps
 
 
 def load_image(path):
@@ -39,3 +39,7 @@ def sharpen_image(image, factor):
 
 def edge_detect_image(image):
     return image.filter(ImageFilter.FIND_EDGES)
+
+def threshold_image(image, threshold_value):
+    gray = image.convert("L")
+    return gray.point( lambda p: 255 if p > threshold_value else 0)
