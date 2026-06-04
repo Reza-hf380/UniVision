@@ -25,7 +25,8 @@ class SemanticAnalyzer:
             "crop": 5,
             "blur": 1,
             "brightness":2,
-            "contrast": 2
+            "contrast": 2,
+            "sharpen": 2
             
         }
 

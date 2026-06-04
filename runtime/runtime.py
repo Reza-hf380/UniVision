@@ -8,7 +8,8 @@ from runtime.image_operations import (
     crop_image,
     blur_image,
     brightness_image,
-    contrast_image)
+    contrast_image,
+    sharpen_image)
 
 from univision_ast.nodes import (
     ProgramNode,
@@ -59,7 +60,8 @@ class Interpreter:
             "crop": self.execute_crop,
             "blur": self.execute_blur,
             "brightness": self.execute_brightness,
-            "contrast": self.execute_contrast
+            "contrast": self.execute_contrast,
+            "sharpen": self.execute_sharpen
         }
 
 
@@ -148,6 +150,11 @@ class Interpreter:
         image = arguments[0]
         factor = arguments[1]
         return contrast_image(image, factor)
+    
+    def execute_sharpen(self, arguments):
+        image = arguments[0]
+        factor = arguments[1]
+        return sharpen_image(image, factor)
         
 
 if __name__ == "__main__":
@@ -164,9 +171,9 @@ if __name__ == "__main__":
             )
         ),
         AssignmentNode(
-            VariableNode("c"),
+            VariableNode("s"),
             FunctionCallNode(
-                "contrast",
+                "sharpen",
                 [
                     VariableNode("img"),
                     NumberNode(1.8)
@@ -180,10 +187,10 @@ if __name__ == "__main__":
             "save",
             [
                 VariableNode(
-                    "c"
+                    "s"
                 ),
                 StringNode(
-                    "contrast.jpg"
+                    "sharpen.jpg"
                 )
             ]
         )

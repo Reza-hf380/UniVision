@@ -32,3 +32,7 @@ def brightness_image(image, factor):
 def contrast_image(image, factor):
     enhancer = ImageEnhance.Contrast(image)
     return enhancer.enhance(factor)
+
+def sharpen_image(image, factor):
+    enhancer = ImageEnhance.Sharpness(image)
+    return enhancer.enhance(factor)
