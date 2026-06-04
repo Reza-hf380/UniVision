@@ -28,3 +28,7 @@ def blur_image(image):
 def brightness_image(image, factor):
     enhancer = ImageEnhance.Brightness(image)
     return enhancer.enhance(factor)
+
+def contrast_image(image, factor):
+    enhancer = ImageEnhance.Contrast(image)
+    return enhancer.enhance(factor)

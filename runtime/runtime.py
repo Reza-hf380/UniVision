@@ -7,7 +7,8 @@ from runtime.image_operations import (
     rotate_image,
     crop_image,
     blur_image,
-    brightness_image)
+    brightness_image,
+    contrast_image)
 
 from univision_ast.nodes import (
     ProgramNode,
@@ -57,7 +58,8 @@ class Interpreter:
             "rotate": self.execute_rotate,
             "crop": self.execute_crop,
             "blur": self.execute_blur,
-            "brightness": self.execute_brightness
+            "brightness": self.execute_brightness,
+            "contrast": self.execute_contrast
         }
 
 
@@ -141,6 +143,11 @@ class Interpreter:
         image = arguments[0]
         factor = arguments[1]
         return brightness_image(image,factor)
+    
+    def execute_contrast(self, arguments):
+        image = arguments[0]
+        factor = arguments[1]
+        return contrast_image(image, factor)
         
 
 if __name__ == "__main__":
@@ -157,12 +164,12 @@ if __name__ == "__main__":
             )
         ),
         AssignmentNode(
-            VariableNode("b"),
+            VariableNode("c"),
             FunctionCallNode(
-                "brightness",
+                "contrast",
                 [
                     VariableNode("img"),
-                    NumberNode(1.5)
+                    NumberNode(1.8)
                     
 
                     
@@ -173,10 +180,10 @@ if __name__ == "__main__":
             "save",
             [
                 VariableNode(
-                    "b"
+                    "c"
                 ),
                 StringNode(
-                    "bright.jpg"
+                    "contrast.jpg"
                 )
             ]
         )
