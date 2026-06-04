@@ -9,7 +9,8 @@ from runtime.image_operations import (
     blur_image,
     brightness_image,
     contrast_image,
-    sharpen_image)
+    sharpen_image,
+    edge_detect_image)
 
 from univision_ast.nodes import (
     ProgramNode,
@@ -61,7 +62,8 @@ class Interpreter:
             "blur": self.execute_blur,
             "brightness": self.execute_brightness,
             "contrast": self.execute_contrast,
-            "sharpen": self.execute_sharpen
+            "sharpen": self.execute_sharpen,
+            "edge_detect": self.execute_edge_detect
         }
 
 
@@ -155,6 +157,10 @@ class Interpreter:
         image = arguments[0]
         factor = arguments[1]
         return sharpen_image(image, factor)
+    
+    def execute_edge_detect(self, arguments):
+        image = arguments[0]
+        return edge_detect_image(image)
         
 
 if __name__ == "__main__":
@@ -171,12 +177,11 @@ if __name__ == "__main__":
             )
         ),
         AssignmentNode(
-            VariableNode("s"),
+            VariableNode("e"),
             FunctionCallNode(
-                "sharpen",
+                "edge_detect",
                 [
-                    VariableNode("img"),
-                    NumberNode(1.8)
+                    VariableNode("img")
                     
 
                     
@@ -187,10 +192,10 @@ if __name__ == "__main__":
             "save",
             [
                 VariableNode(
-                    "s"
+                    "e"
                 ),
                 StringNode(
-                    "sharpen.jpg"
+                    "edges.jpg"
                 )
             ]
         )

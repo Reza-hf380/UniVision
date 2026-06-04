@@ -26,7 +26,8 @@ class SemanticAnalyzer:
             "blur": 1,
             "brightness":2,
             "contrast": 2,
-            "sharpen": 2
+            "sharpen": 2,
+            "edge_detect": 1
             
         }
 

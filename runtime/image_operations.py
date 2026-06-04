@@ -36,3 +36,6 @@ def contrast_image(image, factor):
 def sharpen_image(image, factor):
     enhancer = ImageEnhance.Sharpness(image)
     return enhancer.enhance(factor)
+
+def edge_detect_image(image):
+    return image.filter(ImageFilter.FIND_EDGES)
