@@ -2,7 +2,12 @@ from runtime.image_operations import (
     load_image,
     show_image,
     save_image,
-    grayscale_image)
+    grayscale_image,
+    resize_image,
+    rotate_image,
+    crop_image,
+    blur_image,
+    brightness_image)
 
 from univision_ast.nodes import (
     ProgramNode,
@@ -41,7 +46,20 @@ class RuntimeEnvironment:
 class Interpreter:
 
     def __init__(self):
-        self.environment = ( RuntimeEnvironment() )
+        self.environment = (RuntimeEnvironment())
+
+        self.functions = {
+            "load": self.execute_load,
+            "show": self.execute_show,
+            "save": self.execute_save,
+            "grayscale": self.execute_grayscale,
+            "resize": self.execute_resize,
+            "rotate": self.execute_rotate,
+            "crop": self.execute_crop,
+            "blur": self.execute_blur,
+            "brightness": self.execute_brightness
+        }
+
 
     def execute(self, node):
         if isinstance (node, ProgramNode):
@@ -71,18 +89,10 @@ class Interpreter:
                 for arg in node.arguments
             ]
             
-            if node.name == "load":
-                return self.execute_load(evaluated_arguments)
+            function = self.functions[node.name]
+            return function(evaluated_arguments)
+
             
-            elif node.name == "show":
-                return self.execute_show(evaluated_arguments)
-            
-            elif node.name == "grayscale":
-                return self.execute_grayscale(evaluated_arguments)
-            
-            elif node.name == "save":
-                return self.execute_save(evaluated_arguments)
-        
 
 
     def execute_load(self, arguments):
@@ -103,6 +113,34 @@ class Interpreter:
     def execute_grayscale(self,arguments):
         image = arguments[0]
         return grayscale_image(image)
+    
+    def execute_resize(self, arguments):
+        image = arguments[0]
+        width = arguments[1]
+        height = arguments[2]
+        return resize_image(image, width, height)
+    
+    def execute_rotate(self, arguments):
+        image = arguments[0]
+        angle = arguments[1]
+        return rotate_image(image, angle)
+    
+    def execute_crop(self, arguments):
+        image = arguments[0]
+        x = arguments[1]
+        y = arguments[2]
+        width = arguments[3]
+        height = arguments[4]
+        return crop_image(image, x, y, width, height)
+    
+    def execute_blur(self, arguments):
+        image = arguments[0]
+        return blur_image(image)
+    
+    def execute_brightness(slef, arguments):
+        image = arguments[0]
+        factor = arguments[1]
+        return brightness_image(image,factor)
         
 
 if __name__ == "__main__":
@@ -119,13 +157,15 @@ if __name__ == "__main__":
             )
         ),
         AssignmentNode(
-            VariableNode("gray"),
+            VariableNode("b"),
             FunctionCallNode(
-                "grayscale",
+                "brightness",
                 [
-                    VariableNode(
-                        "img"
-                    )
+                    VariableNode("img"),
+                    NumberNode(1.5)
+                    
+
+                    
                 ]
             )
         ),
@@ -133,10 +173,10 @@ if __name__ == "__main__":
             "save",
             [
                 VariableNode(
-                    "gray"
+                    "b"
                 ),
                 StringNode(
-                    "gray.jpg"
+                    "bright.jpg"
                 )
             ]
         )
@@ -145,4 +185,4 @@ if __name__ == "__main__":
 
     interpreter = Interpreter()
     interpreter.execute(ast)
-    #print(interpreter.environment)
+    print(interpreter.environment)

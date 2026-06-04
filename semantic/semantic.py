@@ -19,7 +19,12 @@ class SemanticAnalyzer:
             "load": 1,
             "show": 1,
             "save": 2,
-            "grayscale": 1
+            "grayscale": 1,
+            "resize": 3,
+            "rotate": 2,
+            "crop": 5,
+            "blur": 1,
+            "brightness":2
             
         }
 

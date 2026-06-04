@@ -1,4 +1,5 @@
-from PIL import Image
+from PIL import Image, ImageFilter, ImageEnhance
+
 
 def load_image(path):
     return Image.open(path)
@@ -11,3 +12,19 @@ def grayscale_image(image):
 
 def save_image(image, path):
     image.save(path)
+
+def resize_image(image, width, height):
+    return image.resize( (width, height) )
+
+def rotate_image(image, angle):
+    return image.rotate(angle, expand=True)
+
+def crop_image(image, x, y, width, height):
+    return image.crop((x, y, x + width, y + height))
+
+def blur_image(image):
+    return image.filter(ImageFilter.BLUR)
+
+def brightness_image(image, factor):
+    enhancer = ImageEnhance.Brightness(image)
+    return enhancer.enhance(factor)
