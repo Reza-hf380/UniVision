@@ -1,2 +1,5 @@
 img = load("examples/najaf.jpg")
+grayscale(img)
+save(img, "najaf_gr.jpg")
+
 show(img)

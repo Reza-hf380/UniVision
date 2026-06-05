@@ -35,6 +35,7 @@ def run_source(source_code, flags=None):
 
 
 def run_repl():
+
     print("UniVision REPL v1.0")
     print("Type 'exit' to quit")
 
@@ -56,6 +57,8 @@ def run_repl():
 
         except Exception as e:
             print(f"Error: {e}")
+
+
 
 def run_file(file_path, flags=None):
 
@@ -84,4 +87,6 @@ if __name__ == "__main__":
             "debug": "--debug" in args,
         }
 
+        print("START")
         run_file(file_path, flags)
+        print("END")

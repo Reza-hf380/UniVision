@@ -1,11 +1,14 @@
 from PIL import Image, ImageFilter, ImageEnhance, ImageOps
+import os
 
 
 def load_image(path):
     return Image.open(path)
 
 def show_image(image):
-    image.show()
+    path = "najaf_gr.jpg"
+    image.show(path)
+    os.system(f"xdg-open {path}")
     
 def grayscale_image(image):
     return image.convert("L")
